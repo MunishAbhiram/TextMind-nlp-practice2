@@ -10,7 +10,14 @@ BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "sentiment_model.joblib"
 model = None
 app = FastAPI(title="TEXTMIND NLP API", version="2.0.0")
-app.add_middleware(\n    CORSMiddleware,\n    allow_origins=["https://textmind1.netlify.app"],\n    allow_credentials=False,\n    allow_methods=["GET", "POST", "OPTIONS"],\n    allow_headers=["Content-Type", "Authorization"],\n    max_age=600,\n)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://textmind1.netlify.app"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
+    max_age=600,
+)
 
 class AnalyzeRequest(BaseModel):
     text: str = Field(min_length=1, max_length=5000)
