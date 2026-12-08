@@ -51,9 +51,14 @@ def insights(request: InsightsRequest):
     if model is None: raise HTTPException(status_code=503, detail="Sentiment model is not loaded. Check backend/sentiment_model.joblib.")
     text = request.text.strip()
     if not text: raise HTTPException(status_code=400, detail="Text cannot be empty.")
-    prediction = str(model.predict([text])[0])
-    probabilities = model.predict_proba([text])[0]
-    classes = list(model.classes_)
+    try:
+        prediction = str(model.predict([text])[0]).strip().lower()
+        probabilities = model.predict_proba([text])[0]
+        classes = [str(label).strip().lower() for label in model.classes_]
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Sentiment model prediction failed: {type(exc).__name__}: {exc}")
+    if prediction not in {"positive", "negative", "neutral"}:
+        raise HTTPException(status_code=500, detail=f"Unexpected sentiment label from model: {prediction}")
     confidence = float(max(probabilities))
     explanations = {"positive":"The trained classifier found language patterns that are more associated with positive examples.", "negative":"The trained classifier found language patterns that are more associated with negative examples.", "neutral":"The trained classifier found language patterns that are more associated with factual or neutral examples."}
     sentences = [s.strip() for s in text.replace("!", ".").replace("?", ".").split(".") if s.strip()]
