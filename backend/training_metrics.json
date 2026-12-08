@@ -1,0 +1,68 @@
+{
+  "dataset": "TEXTMIND curated starter sentiment corpus (synthetic/template-generated examples)",
+  "examples": 15948,
+  "class_counts": {
+    "negative": 5524,
+    "neutral": 4900,
+    "positive": 5524
+  },
+  "train_examples": 12758,
+  "test_examples": 3190,
+  "accuracy": 1.0,
+  "classification_report": {
+    "negative": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1105.0
+    },
+    "neutral": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 980.0
+    },
+    "positive": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1105.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3190.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3190.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1105,
+      0,
+      0
+    ],
+    [
+      0,
+      980,
+      0
+    ],
+    [
+      0,
+      0,
+      1105
+    ]
+  ],
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "important_note": "This is a starter model trained on curated synthetic/template-generated text, not a benchmark corpus. Its test score can be optimistic because similar templates may occur in both splits. Replace/retrain with a real labelled dataset before making performance claims."
+}

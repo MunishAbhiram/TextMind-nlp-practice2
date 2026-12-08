@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b12" />
+  <title>TEXTMIND — Text Preprocessing Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">T</span><span>TEXTMIND<small>TEXT PREPROCESSING STUDIO</small></span></a>
+    <span class="top-tag"><i></i> PYTHON NLP LAB</span>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">FROM RAW LANGUAGE TO MACHINE-READY DATA</p>
+      <h1>Make text<br><em>machine-ready.</em></h1>
+      <p class="hero-copy">Explore the NLP preprocessing pipeline, one transformation at a time. Enter text and inspect what happens behind the scenes.</p>
+    </section>
+    <nav class="tab-nav" aria-label="TEXTMIND tools">
+      <button class="tab-button active" id="preprocessTab" type="button">Text preprocessing</button>
+      <button class="tab-button" id="sentimentTab" type="button">Sentiment &amp; insights</button>
+    </nav>
+    <div id="preprocessView">
+    <section class="workspace">
+      <div class="panel input-panel">
+        <div class="panel-heading"><div><span class="step">01 / INPUT</span><h2>Your text</h2></div><button class="text-button" id="sampleBtn">Load sample ↗</button></div>
+        <textarea id="sourceText" maxlength="5000" placeholder="Paste or type a paragraph here...">Natural language processing helps computers understand human language. Students are studying language models, and they are building useful applications with text data!</textarea>
+        <div class="input-meta"><span id="charCount">— characters</span><span>ENGLISH · MAX 5,000</span></div>
+        <div class="control-row">
+          <label for="sequenceLength">PADDING LENGTH <b id="lengthValue">16</b></label>
+          <input id="sequenceLength" type="range" min="5" max="40" value="16" />
+        </div>
+        <button class="primary-button" id="analyzeBtn"><span>Run preprocessing</span><span>↗</span></button>
+        <p class="status" id="status" role="status">Ready when you are.</p>
+      </div>
+      <div class="side-note">
+        <span class="orb">✳</span>
+        <p class="eyebrow">THE PIPELINE</p>
+        <h3>Eight steps.<br>One clean sequence.</h3>
+        <ol><li>Tokenization</li><li>Stopword removal</li><li>Stemming & lemmatization</li><li>POS tagging</li><li>Integer encoding</li><li>Padding</li><li>One-hot encoding</li></ol>
+        <span class="note-foot">POWERED BY PYTHON + NLTK</span>
+      </div>
+    </section>
+
+    <section class="results" id="results" hidden>
+      <div class="results-heading"><div><span class="step">02 / OUTPUT</span><h2>Pipeline results</h2></div><button class="text-button" id="resetBtn">↶ Reset view</button></div>
+      <div class="stats" id="stats"></div>
+      <div class="result-grid">
+        <article class="result-card"><div class="card-head"><span class="step">01</span><h3>Sentence tokenization</h3></div><p class="muted">The paragraph is split into individual sentences.</p><div id="sentences" class="stack"></div></article>
+        <article class="result-card"><div class="card-head"><span class="step">02</span><h3>Word tokenization</h3></div><p class="muted">Each sentence is broken into individual word tokens.</p><div id="tokens" class="chips"></div></article>
+        <article class="result-card"><div class="card-head"><span class="step">03</span><h3>Stopword removal</h3></div><p class="muted">Common English words are removed using NLTK's stopword corpus.</p><div class="mini-label">FILTERED TOKENS</div><div id="filtered" class="chips"></div><div class="mini-label">REMOVED STOPWORDS</div><div id="removed" class="chips subdued"></div></article>
+        <article class="result-card"><div class="card-head"><span class="step">04</span><h3>Stemming & lemmatization</h3></div><p class="muted">Stemming chops word endings; lemmatization finds dictionary forms.</p><div class="table-wrap"><table><thead><tr><th>WORD</th><th>STEM</th><th>LEMMA</th></tr></thead><tbody id="lemmaTable"></tbody></table></div></article>
+        <article class="result-card"><div class="card-head"><span class="step">05</span><h3>Part-of-speech tagging</h3></div><p class="muted">NLTK predicts each token's grammatical role in context.</p><div class="table-wrap"><table><thead><tr><th>TOKEN</th><th>TAG</th><th>DESCRIPTION</th></tr></thead><tbody id="posTable"></tbody></table></div></article>
+        <article class="result-card"><div class="card-head"><span class="step">06</span><h3>Integer encoding</h3></div><p class="muted">Each filtered vocabulary word receives a numeric ID.</p><div class="table-wrap"><table><thead><tr><th>WORD</th><th>INDEX</th><th>COUNT</th></tr></thead><tbody id="vocabTable"></tbody></table></div><div class="mini-label">ENCODED SEQUENCE</div><div id="encoded" class="sequence"></div></article>
+        <article class="result-card"><div class="card-head"><span class="step">07</span><h3>Sequence padding</h3></div><p class="muted">Sequences are truncated or padded with zeros to a fixed length.</p><div id="paddingSummary" class="muted"></div><div id="padded" class="sequence"></div></article>
+        <article class="result-card"><div class="card-head"><span class="step">08</span><h3>One-hot encoding</h3></div><p class="muted">Each integer is represented as a binary vector.</p><div id="onehot" class="onehot"></div></article>
+      </div>
+      <p class="disclaimer">Educational demonstration: results are generated by the Python backend using NLTK and native Python encoding logic. POS tagging and language processing can be imperfect, especially with short or ambiguous text.</p>
+    </section>
+  
+    </div>
+    <section class="sentiment-view" id="sentimentView" hidden>
+      <div class="sentiment-intro">
+        <span class="step">PLAIN-LANGUAGE TEXT INSIGHTS</span>
+        <h2>Understand what the text is saying.</h2>
+        <p>Paste a message, review, email or paragraph. TEXTMIND will give you a quick, easy-to-understand reading.</p>
+      </div>
+      <div class="panel sentiment-input">
+        <div class="panel-heading"><div><span class="step">01 / YOUR TEXT</span><h2>Paste your text</h2></div><button class="text-button" id="insightSampleBtn" type="button">Try sample ↗</button></div>
+        <textarea id="insightText" maxlength="5000" placeholder="Paste a review, message, email or paragraph here..."></textarea>
+        <div class="input-meta"><span id="insightCharCount">0 characters</span><span>ENGLISH · MAX 5,000</span></div>
+        <button class="primary-button" id="insightAnalyzeBtn" type="button"><span>Understand this text</span><span>↗</span></button>
+        <p class="status" id="insightStatus" role="status">Your explanation will appear here.</p>
+      </div>
+      <div class="insight-results" id="insightResults" hidden>
+        <div class="results-heading"><div><span class="step">02 / YOUR INSIGHTS</span><h2>Here's what the text is telling you</h2></div></div>
+        <div class="insight-top-grid">
+          <article class="result-card sentiment-score-card"><span class="mini-label">OVERALL FEELING</span><div class="sentiment-pill neutral" id="sentimentLabel">Neutral</div><p class="muted" id="sentimentExplanation"></p></article>
+          <article class="result-card"><span class="mini-label">IN A NUTSHELL</span><p class="insight-summary" id="insightSummary"></p></article>
+        </div>
+        <div class="insight-bottom-grid">
+          <article class="result-card"><div class="card-head"><h3>Emotional tone</h3></div><p class="muted" id="emotionTone"></p></article>
+          <article class="result-card"><div class="card-head"><h3>Key points</h3></div><ul class="key-points" id="keyPoints"></ul></article>
+        </div>
+        <p class="disclaimer">These are automated language-based estimates, not a definitive judgment. Sarcasm, context and mixed feelings can affect the result.</p>
+      </div>
+    </section>
+
+  </main>
+  <footer><span>TEXTMIND © 2026</span><span>BUILT TO MAKE LANGUAGE COMPUTABLE.</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
